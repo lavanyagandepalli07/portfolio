@@ -200,8 +200,6 @@ main { position: relative; isolation: isolate; }
 .project-feature .project-preview { height: 252px; }
 .stock-preview { padding: 17px 21px 14px; background: radial-gradient(ellipse at 76% 56%, rgba(217,87,112,.16), transparent 40%), linear-gradient(145deg, #301c31, #221221 75%); }
 .stock-preview::after { position: absolute; right: -65px; bottom: -140px; width: 240px; height: 240px; border: 1px solid rgba(217,87,112,.15); border-radius: 50%; box-shadow: 0 0 0 24px rgba(217,87,112,.025), 0 0 0 51px rgba(217,87,112,.02); content: ''; }
-.stock-token { position: absolute; z-index: 2; top: 74px; right: 64px; display: grid; width: 54px; height: 54px; place-items: center; border: 1px solid rgba(255,224,231,.56); border-radius: 50%; background: radial-gradient(circle at 30% 22%, #ffd5de 0 3%, #df7188 15%, #a74474 42%, #45243f 78%); color: #fff0f4; font-family: var(--display); font-size: 21px; font-weight: 700; text-shadow: 0 2px 8px rgba(25,7,19,.5); box-shadow: inset -8px -8px 14px rgba(28,8,20,.45), inset 4px 4px 10px rgba(255,255,255,.2), 0 15px 24px rgba(5,2,9,.4), 0 0 24px rgba(217,87,112,.18); transform: perspective(450px) rotateY(-18deg) rotateX(8deg) translateZ(36px); animation: object-hover 5.5s ease-in-out infinite; }
-.stock-token i { position: absolute; right: -10px; bottom: -4px; width: 19px; height: 19px; border: 2px solid rgba(199,181,224,.82); border-radius: 50%; background: linear-gradient(145deg, #bd8ad4, #58416f); box-shadow: 0 5px 9px rgba(7,2,9,.38); }
 .preview-topline { position: relative; z-index: 1; display: flex; justify-content: space-between; color: var(--muted); font-size: 8px; }
 .preview-state { display: flex; align-items: center; gap: 6px; color: var(--lilac); }
 .preview-state i { width: 4px; height: 4px; }
