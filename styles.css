@@ -578,12 +578,6 @@ main { position: relative; isolation: isolate; }
 .contact-section { border-top: 2px solid rgba(165,138,200,.27); }
 .contact-email { border-bottom-width: 2px; border-color: #ef6680; }
 .site-footer { padding-bottom: 72px; }
-.issue-nav { position: fixed; z-index: 29; bottom: 17px; left: 50%; display: flex; align-items: center; gap: 4px; padding: 6px; border: 1px solid rgba(199,166,216,.48); border-radius: 5px; background: rgba(20,9,22,.94); box-shadow: 0 12px 36px rgba(7,2,10,.5), 4px 5px 0 rgba(84,45,89,.48); backdrop-filter: blur(18px); transform: translateX(-50%); }
-.issue-nav a { display: flex; min-height: 39px; align-items: center; gap: 8px; padding: 0 13px; border: 1px solid transparent; border-radius: 3px; color: #c1b2c4; transition: color .2s ease, background .2s ease, border-color .2s ease, transform .2s ease; }
-.issue-nav a span { color: #ef6680; font-family: var(--mono); font-size: 8px; }
-.issue-nav a b { font-size: 10px; font-weight: 600; }
-.issue-nav a:hover, .issue-nav a:focus-visible { border-color: rgba(239,102,128,.42); background: linear-gradient(135deg, rgba(217,87,112,.22), rgba(150,91,213,.18)); color: white; transform: translateY(-2px); }
-.issue-nav a:first-child { border-color: rgba(239,102,128,.35); background: rgba(217,87,112,.12); color: #fff1f4; }
 .back-top { padding-bottom: 2px; }
 @keyframes cover-ornament { to { rotate: 360deg; } }
 @media (max-width: 900px) {
@@ -615,10 +609,6 @@ main { position: relative; isolation: isolate; }
   .project-info h3 { font-size: 23px; }
   .about-heading::after { top: -16px; right: 1%; width: 78px; }
   .site-footer { padding-bottom: 90px; }
-  .issue-nav { right: 9px; bottom: 8px; left: 9px; justify-content: space-between; gap: 2px; padding: 4px; transform: none; }
-  .issue-nav a { min-width: 0; min-height: 40px; flex: 1; justify-content: center; padding: 0 3px; }
-  .issue-nav a span { display: none; }
-  .issue-nav a b { font-size: 8px; }
 }
 @media (prefers-reduced-motion: reduce) {
   .hero-art::before { animation: none; }
@@ -703,9 +693,6 @@ main { position: relative; isolation: isolate; }
 .resume-copy, .resume-art { position: relative; z-index: 1; }
 .contact-section { border-top-style: dashed; }
 .contact-section > .section-kicker::after { margin-left: auto; padding: 4px 8px; border: 1px solid rgba(134,175,196,.4); background: rgba(49,33,61,.72); color: #b8d7e5; content: 'NEXT ISSUE →'; font-family: var(--mono); font-size: 7px; letter-spacing: .12em; }
-.issue-nav { border-width: 2px; border-style: double; }
-.issue-nav a b { font-family: var(--mono); text-transform: uppercase; letter-spacing: .07em; }
-.issue-nav a:first-child { clip-path: polygon(5% 0,100% 0,95% 100%,0 100%); }
 @media (max-width: 640px) {
   .comic-balloon { max-width: 145px; padding: 7px 9px; font-size: 10px; }
   .comic-balloon-stock { top: auto; bottom: 43px; left: 11px; }
@@ -746,7 +733,7 @@ main > section { position: relative; z-index: 1; }
 .site-nav .nav-contact { border-color: rgba(239,102,128,.5); background: rgba(217,87,112,.15); color: #ffeef2; box-shadow: 2px 3px 0 rgba(122,47,87,.34); }
 .site-nav .nav-contact span { color: #ff9bac; }
 .menu-toggle { border: 2px solid rgba(165,138,200,.62); border-radius: 3px; background: rgba(41,22,43,.9); box-shadow: 3px 3px 0 rgba(84,45,89,.44); }
-.site-nav a:focus-visible, .issue-nav a:focus-visible { outline: 2px solid #f5edf0; outline-offset: 2px; }
+.site-nav a:focus-visible { outline: 2px solid #f5edf0; outline-offset: 2px; }
 @keyframes comic-spark-float { 0%,100% { translate: 0 0; rotate: -5deg; } 50% { translate: 0 -8px; rotate: 7deg; } }
 @media (max-width: 640px) {
   .comic-halftone-top { top: 5%; left: -48%; width: 320px; height: 390px; }
@@ -856,4 +843,43 @@ body::before { background:
   .about-section::after { top: 28%; right: -170px; width: 330px; opacity: .17; }
   .resume-section::before { top: 5%; left: -150px; width: 280px; opacity: .14; }
   .contact-section::before { top: 3%; left: -180px; width: 350px; opacity: .16; }
+}
+
+/* Keep comic labels and balloons in the project copy flow, clear of artwork. */
+.project-card::after { display: none; content: none; }
+.project-label-row { flex-wrap: wrap; }
+.comic-stamp { display: inline-flex; align-items: center; align-self: flex-start; margin-top: 13px; padding: 3px 8px; border: 1px dashed var(--panel-accent); background: color-mix(in srgb, var(--panel-accent) 15%, transparent); color: var(--panel-accent); font-family: var(--mono); font-size: 8px; font-weight: 700; letter-spacing: .12em; transform: rotate(-2deg); }
+.comic-balloon { position: relative; top: auto; right: auto; bottom: auto; left: auto; display: inline-flex; align-self: flex-start; max-width: min(100%, 220px); margin-top: 11px; padding: 7px 11px; transform: rotate(-1deg); }
+.comic-balloon::after { bottom: -8px; }
+.project-card:hover .comic-balloon { transform: rotate(0) translateY(-1px); }
+.project-label-row .project-type { flex: 1 1 auto; }
+.project-label-row .comic-stamp { flex: 0 0 auto; align-self: center; margin: 0 0 0 auto; }
+
+/* Quiet the oversized rays and use small print marks at section edges. */
+.about-section::after { top: 42%; right: -210px; width: 290px; opacity: .09; background:
+  radial-gradient(rgba(158,201,221,.5) 1px, transparent 1.8px),
+  repeating-radial-gradient(circle, transparent 0 22px, rgba(217,87,112,.14) 23px 24px, transparent 25px 40px);
+  background-size: 9px 9px, auto; -webkit-mask-image: radial-gradient(ellipse, #000 8%, transparent 70%); mask-image: radial-gradient(ellipse, #000 8%, transparent 70%);
+}
+.contact-section::before { top: 15%; right: -205px; left: auto; width: 285px; height: 78%; border-radius: 0; background:
+  radial-gradient(rgba(158,201,221,.52) 1px, transparent 1.8px),
+  radial-gradient(ellipse at center, rgba(150,91,213,.08), transparent 70%);
+  background-size: 9px 9px, auto; opacity: .1; -webkit-mask-image: radial-gradient(ellipse, #000 5%, transparent 70%); mask-image: radial-gradient(ellipse, #000 5%, transparent 70%);
+}
+.work-section::before { right: -160px; width: 310px; opacity: .14; }
+.resume-section::before { left: -200px; width: 285px; opacity: .12; }
+.site-header { box-shadow: 0 6px 18px rgba(5,2,9,.2); }
+.site-nav a { gap: 7px; }
+.chapter-num { color: #f08aa0; font-family: var(--mono); font-size: 8px; letter-spacing: .12em; }
+.nav-contact .chapter-num { margin-left: 0; }
+.nav-contact .nav-arrow { margin-left: auto; color: #ff9bac; }
+.site-nav .nav-contact { gap: 8px; }
+.site-footer { padding-bottom: 0; }
+@media (max-width: 640px) {
+  .site-header { box-shadow: 0 4px 14px rgba(5,2,9,.18); }
+  .site-nav a { flex-direction: row; align-items: center; }
+  .site-nav .nav-contact .nav-arrow { margin-left: auto; }
+  .site-footer { padding-bottom: 14px; }
+  .about-section::after { right: -220px; width: 250px; opacity: .06; }
+  .contact-section::before { right: -235px; width: 260px; opacity: .07; }
 }
