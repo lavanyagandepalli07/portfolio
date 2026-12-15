@@ -188,9 +188,10 @@ let lastPageWheel = 0;
 
 function panelCanScrollVertically(panel, delta) {
   if (!panel || panel.scrollHeight <= panel.clientHeight + 1) return false;
+  const scrollThreshold = Math.min(112, Math.round(panel.clientHeight * 0.14));
   return delta > 0
-    ? panel.scrollTop + panel.clientHeight < panel.scrollHeight - 1
-    : panel.scrollTop > 1;
+    ? panel.scrollTop + panel.clientHeight < panel.scrollHeight - scrollThreshold
+    : panel.scrollTop > scrollThreshold;
 }
 
 pageTrack?.addEventListener('wheel', (event) => {

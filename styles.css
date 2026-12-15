@@ -1267,12 +1267,12 @@ main#top > .contact-section > .site-footer { align-self: end; width: 100%; margi
 }
 
 /* Give the opening headline a clear lane beneath the shorter masthead. */
-main#top > .hero { padding-top: 196px; }
+main#top > .hero { padding-top: 132px; }
 @media (max-width: 900px) {
-  main#top > .hero { padding-top: 166px; }
+  main#top > .hero { padding-top: 126px; }
 }
 @media (max-width: 640px) {
-  main#top > .hero { padding-top: 126px; }
+  main#top > .hero { padding-top: 108px; }
 }
 
 /* Recurring footer cue makes each slide feel like a self-contained comic page. */
