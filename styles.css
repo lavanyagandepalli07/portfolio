@@ -883,3 +883,56 @@ body::before { background:
   .about-section::after { right: -220px; width: 250px; opacity: .06; }
   .contact-section::before { right: -235px; width: 260px; opacity: .07; }
 }
+
+/* Mandala-inspired comic bursts: detailed linework stays in the page margins. */
+.hero::before {
+  background:
+    radial-gradient(circle, transparent 0 15%, rgba(240,207,221,.22) 15.2% 15.55%, transparent 15.8% 29%, rgba(158,201,221,.2) 29.2% 29.55%, transparent 29.8% 44%, rgba(217,126,159,.2) 44.2% 44.55%, transparent 44.8% 59%, rgba(199,166,216,.22) 59.2% 59.55%, transparent 59.8% 74%),
+    repeating-conic-gradient(from 5deg at 68% 46%, rgba(217,126,159,.22) 0deg .65deg, transparent .65deg 9deg, rgba(158,201,221,.2) 9deg 9.65deg, transparent 9.65deg 18deg),
+    radial-gradient(circle at 78% 24%, rgba(158,201,221,.68) .9px, transparent 1.7px),
+    radial-gradient(ellipse at 66% 48%, rgba(150,91,213,.14), transparent 66%);
+  background-size: auto, auto, 10px 10px, auto;
+  opacity: .34;
+  -webkit-mask-image: radial-gradient(ellipse at 68% 48%, #000 18%, rgba(0,0,0,.8) 48%, transparent 74%);
+  mask-image: radial-gradient(ellipse at 68% 48%, #000 18%, rgba(0,0,0,.8) 48%, transparent 74%);
+}
+.work-section::before {
+  background:
+    radial-gradient(circle, transparent 0 13%, rgba(240,207,221,.2) 13.2% 13.5%, transparent 13.8% 27%, rgba(158,201,221,.19) 27.2% 27.5%, transparent 27.8% 42%, rgba(217,126,159,.2) 42.2% 42.5%, transparent 42.8% 57%),
+    repeating-conic-gradient(from 9deg at 70% 36%, rgba(158,201,221,.2) 0deg .6deg, transparent .6deg 10deg, rgba(217,126,159,.18) 10deg 10.6deg, transparent 10.6deg 20deg),
+    radial-gradient(rgba(158,201,221,.62) 1px, transparent 1.7px);
+  background-size: auto, auto, 9px 9px;
+  opacity: .17;
+}
+.about-section::after {
+  background:
+    radial-gradient(circle, transparent 0 12%, rgba(240,207,221,.2) 12.2% 12.55%, transparent 12.8% 25%, rgba(158,201,221,.2) 25.2% 25.55%, transparent 25.8% 39%, rgba(217,126,159,.2) 39.2% 39.55%, transparent 39.8% 53%),
+    repeating-conic-gradient(from 3deg, rgba(217,126,159,.2) 0deg .65deg, transparent .65deg 10deg, rgba(158,201,221,.18) 10deg 10.65deg, transparent 10.65deg 20deg),
+    radial-gradient(rgba(158,201,221,.48) 1px, transparent 1.8px);
+  background-size: auto, auto, 9px 9px;
+  opacity: .11;
+}
+.resume-section::before {
+  background:
+    radial-gradient(circle, transparent 0 12%, rgba(240,207,221,.2) 12.2% 12.55%, transparent 12.8% 25%, rgba(158,201,221,.2) 25.2% 25.55%, transparent 25.8% 39%, rgba(217,126,159,.2) 39.2% 39.55%, transparent 39.8% 53%),
+    repeating-conic-gradient(from 11deg at 38% 50%, rgba(217,126,159,.2) 0deg .65deg, transparent .65deg 10deg, rgba(158,201,221,.18) 10deg 10.65deg, transparent 10.65deg 20deg),
+    radial-gradient(rgba(217,126,159,.56) 1px, transparent 1.7px);
+  background-size: auto, auto, 9px 9px;
+  opacity: .15;
+}
+.contact-section::before {
+  background:
+    radial-gradient(circle, transparent 0 13%, rgba(240,207,221,.2) 13.2% 13.55%, transparent 13.8% 27%, rgba(158,201,221,.2) 27.2% 27.55%, transparent 27.8% 42%, rgba(217,126,159,.2) 42.2% 42.55%, transparent 42.8% 57%),
+    repeating-conic-gradient(from 7deg at 66% 44%, rgba(158,201,221,.2) 0deg .65deg, transparent .65deg 10deg, rgba(217,126,159,.18) 10deg 10.65deg, transparent 10.65deg 20deg),
+    radial-gradient(rgba(158,201,221,.52) 1px, transparent 1.8px),
+    radial-gradient(ellipse at center, rgba(150,91,213,.08), transparent 70%);
+  background-size: auto, auto, 9px 9px, auto;
+  opacity: .12;
+}
+@media (max-width: 640px) {
+  .hero::before { opacity: .24; }
+  .work-section::before { opacity: .13; }
+  .about-section::after { opacity: .08; }
+  .resume-section::before { opacity: .11; }
+  .contact-section::before { opacity: .09; }
+}
