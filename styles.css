@@ -623,3 +623,50 @@ main { position: relative; isolation: isolate; }
 @media (prefers-reduced-motion: reduce) {
   .hero-art::before { animation: none; }
 }
+
+/* A vertical comic page: every project is a panel in the reading order. */
+.project-grid { display: flex; flex-direction: column; gap: 30px; }
+.project-card { --panel-accent: #ef6680; display: grid; min-height: 315px; grid-template-columns: minmax(0, 1.04fr) minmax(0, .96fr); overflow: hidden; border: 3px solid var(--panel-accent); border-radius: 5px; background: linear-gradient(115deg, rgba(48,25,48,.98), rgba(26,13,29,.99)); box-shadow: 8px 9px 0 rgba(78,35,81,.42), 0 20px 45px rgba(4,1,7,.36); }
+.project-stego { --panel-accent: #91b5d5; }
+.project-chess { --panel-accent: #bd8ee1; }
+.project-habit { --panel-accent: #e27593; }
+.project-budget { --panel-accent: #86afc4; }
+.project-music { --panel-accent: #d19bd8; }
+.project-card:nth-child(even) { grid-template-columns: minmax(0, .96fr) minmax(0, 1.04fr); }
+.project-card:nth-child(even) .project-preview { order: 2; border-right: 0; border-left: 2px solid color-mix(in srgb, var(--panel-accent) 40%, transparent); }
+.project-card:nth-child(even) .project-info { order: 1; }
+.project-card::before { inset: 7px; z-index: 5; border: 1px solid color-mix(in srgb, var(--panel-accent) 48%, transparent); border-radius: 1px; }
+.project-card::after { position: absolute; z-index: 6; top: 13px; right: 15px; display: grid; width: 74px; height: 74px; place-items: center; background: var(--panel-accent); color: #271326; clip-path: polygon(50% 0%,59% 13%,73% 4%,76% 20%,94% 18%,88% 34%,100% 45%,86% 55%,96% 70%,78% 73%,80% 92%,63% 84%,50% 100%,40% 84%,22% 95%,21% 77%,3% 74%,13% 57%,0% 46%,15% 36%,6% 20%,25% 22%,29% 5%,42% 14%); content: 'LOOK!'; font-family: var(--mono); font-size: 9px; font-weight: 700; letter-spacing: -.05em; text-align: center; text-shadow: 0 1px rgba(255,255,255,.38); transform: rotate(9deg); filter: drop-shadow(3px 4px 0 rgba(19,8,20,.28)); transition: transform .32s var(--ease-fluid); }
+.project-card:hover::after { transform: rotate(-5deg) scale(1.12); }
+.project-stock::after { content: 'PREDICT!'; }
+.project-stego::after { content: 'HUSH!'; }
+.project-chess::after { content: 'CHECK!'; }
+.project-habit::after { content: 'GROW!'; }
+.project-budget::after { content: 'SAVE!'; }
+.project-music::after { content: 'PLAY!'; }
+.project-feature .project-preview, .project-compact .project-preview { height: auto; min-height: 315px; border-right: 2px solid color-mix(in srgb, var(--panel-accent) 40%, transparent); }
+.project-info { display: flex; flex-direction: column; justify-content: center; padding: 34px 38px; }
+.project-info h3 { max-width: 420px; font-size: clamp(25px, 3vw, 34px); }
+.project-info p { min-height: 0; font-size: 12px; }
+.project-card:nth-child(3n) { grid-template-columns: minmax(0, 1fr); }
+.project-card:nth-child(3n) .project-preview { order: 0; height: 238px; min-height: 238px; border-right: 0; border-left: 0; border-bottom: 2px solid color-mix(in srgb, var(--panel-accent) 40%, transparent); }
+.project-card:nth-child(3n) .project-info { order: 0; padding: 27px 34px 30px; }
+.project-card:nth-child(3n) .project-info p { max-width: 780px; }
+.project-card.reveal.is-visible:hover { transform: perspective(1200px) translateY(-7px) rotateX(1deg); }
+@media (max-width: 900px) {
+  .project-card, .project-card:nth-child(even) { grid-template-columns: minmax(0, .92fr) minmax(0, 1.08fr); }
+  .project-card:nth-child(even) .project-preview { order: 2; }
+  .project-card:nth-child(even) .project-info { order: 1; }
+  .project-info { padding: 28px 27px; }
+  .project-card::after { width: 63px; height: 63px; font-size: 8px; }
+}
+@media (max-width: 640px) {
+  .project-grid { gap: 24px; }
+  .project-card, .project-card:nth-child(even), .project-card:nth-child(3n) { grid-template-columns: minmax(0, 1fr); }
+  .project-card:nth-child(even) .project-preview { order: 0; border-left: 0; border-bottom: 2px solid color-mix(in srgb, var(--panel-accent) 40%, transparent); }
+  .project-card:nth-child(even) .project-info { order: 0; }
+  .project-feature .project-preview, .project-compact .project-preview, .project-card:nth-child(3n) .project-preview { height: 225px; min-height: 225px; border-right: 0; border-left: 0; border-bottom: 2px solid color-mix(in srgb, var(--panel-accent) 40%, transparent); }
+  .project-info, .project-card:nth-child(3n) .project-info { padding: 21px 20px 24px; }
+  .project-info h3 { font-size: 25px; }
+  .project-card::after { top: 10px; right: 10px; width: 58px; height: 58px; font-size: 7px; }
+}
