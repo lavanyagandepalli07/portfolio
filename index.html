@@ -32,6 +32,11 @@
     </header>
 
     <main id="top">
+      <div class="ambient-art" aria-hidden="true">
+        <span class="ambient-mark ambient-mark-one"></span>
+        <span class="ambient-mark ambient-mark-two"></span>
+        <span class="ambient-mark ambient-mark-three"></span>
+      </div>
       <section class="hero section-wrap" aria-labelledby="hero-title">
         <div class="hero-copy">
           <p class="eyebrow"><span class="status-dot"></span> CSE student · Amrita Vishwa Vidyapeetham</p>
@@ -51,7 +56,16 @@
           <div class="idea-sculpture" aria-hidden="true">
             <div class="sculpture-orbit sculpture-orbit-one"></div>
             <div class="sculpture-orbit sculpture-orbit-two"></div>
-            <div class="sculpture-orb"><span>?</span><i></i></div>
+            <div class="sculpture-orb">
+              <svg class="mandala-mark" viewBox="0 0 100 100" aria-hidden="true">
+                <circle class="mandala-ring" cx="50" cy="50" r="43" /><circle class="mandala-ring" cx="50" cy="50" r="35" />
+                <g class="mandala-petals">
+                  <path id="mandala-petal" d="M50 18 C43 26 43 34 50 40 C57 34 57 26 50 18Z" />
+                  <use href="#mandala-petal" transform="rotate(30 50 50)"/><use href="#mandala-petal" transform="rotate(60 50 50)"/><use href="#mandala-petal" transform="rotate(90 50 50)"/><use href="#mandala-petal" transform="rotate(120 50 50)"/><use href="#mandala-petal" transform="rotate(150 50 50)"/><use href="#mandala-petal" transform="rotate(180 50 50)"/><use href="#mandala-petal" transform="rotate(210 50 50)"/><use href="#mandala-petal" transform="rotate(240 50 50)"/><use href="#mandala-petal" transform="rotate(270 50 50)"/><use href="#mandala-petal" transform="rotate(300 50 50)"/><use href="#mandala-petal" transform="rotate(330 50 50)"/>
+                </g>
+                <circle class="mandala-ring" cx="50" cy="50" r="17" /><circle class="mandala-center" cx="50" cy="50" r="5" />
+              </svg><i></i>
+            </div>
             <div class="sculpture-cube"><i class="cube-face cube-front"></i><i class="cube-face cube-back"></i><i class="cube-face cube-right"></i><i class="cube-face cube-left"></i><i class="cube-face cube-top"></i><i class="cube-face cube-bottom"></i></div>
             <div class="sculpture-pearl"></div>
           </div>
@@ -292,5 +306,12 @@
         <footer class="site-footer"><a class="wordmark" href="#top"><span class="wordmark-name">Lavanya Gandepalli</span></a><a href="#top" class="back-top">Back to top ↑</a></footer>
       </section>
     </main>
+    <nav class="issue-nav" aria-label="Jump to a chapter">
+      <a href="#top"><span>00</span><b>Cover</b></a>
+      <a href="#work"><span>01</span><b>Projects</b></a>
+      <a href="#about"><span>02</span><b>About</b></a>
+      <a href="#resume"><span>03</span><b>Résumé</b></a>
+      <a href="#contact"><span>04</span><b>Contact</b></a>
+    </nav>
   </body>
 </html>
