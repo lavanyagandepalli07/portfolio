@@ -1,29 +1,9 @@
 const menuToggle = document.querySelector('.menu-toggle');
 const siteNav = document.querySelector('.site-nav');
 
-const paletteButtons = document.querySelectorAll('[data-palette-choice]');
-let savedPalette = 'cherry';
 try {
-  savedPalette = localStorage.getItem('lavanya-portfolio-palette') || 'cherry';
+  localStorage.removeItem('lavanya-portfolio-palette');
 } catch {}
-const initialPalette = savedPalette === 'moonlit' ? 'moonlit' : 'cherry';
-document.body.dataset.palette = initialPalette;
-
-function setPalette(palette) {
-  const selectedPalette = palette === 'moonlit' ? 'moonlit' : 'cherry';
-  document.body.dataset.palette = selectedPalette;
-  try {
-    localStorage.setItem('lavanya-portfolio-palette', selectedPalette);
-  } catch {}
-  paletteButtons.forEach((button) => {
-    button.setAttribute('aria-pressed', String(button.dataset.paletteChoice === selectedPalette));
-  });
-}
-
-paletteButtons.forEach((button) => {
-  button.addEventListener('click', () => setPalette(button.dataset.paletteChoice));
-});
-setPalette(initialPalette);
 
 if (menuToggle && siteNav) {
   menuToggle.addEventListener('click', () => {
