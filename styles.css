@@ -971,3 +971,43 @@ body::before { background:
   .contact-section::before { right: -240px; opacity: .06; }
   .project-grid { row-gap: 24px; }
 }
+
+/* Chapter-turn treatment and restrained animation. */
+.work-section::before, .about-section::after, .resume-section::before, .contact-section::before {
+  transition: opacity .9s ease, filter .9s ease;
+  filter: saturate(.75);
+}
+.work-section.chapter-arrived::before { opacity: .12; filter: saturate(1); }
+.about-section.chapter-arrived::after { opacity: .085; filter: saturate(1); }
+.resume-section.chapter-arrived::before { opacity: .11; filter: saturate(1); }
+.contact-section.chapter-arrived::before { opacity: .09; filter: saturate(1); }
+.work-section .section-kicker::after, .about-section .section-kicker::after, .resume-section .section-kicker::after {
+  display: inline-block;
+  width: 0;
+  height: 1px;
+  margin-left: 4px;
+  background: linear-gradient(90deg, var(--ruby-bright), var(--orchid), var(--powder));
+  content: '';
+  transform-origin: left center;
+  transition: width .72s var(--ease-fluid) .12s;
+}
+.work-section.chapter-arrived .section-kicker::after, .about-section.chapter-arrived .section-kicker::after, .resume-section.chapter-arrived .section-kicker::after { width: clamp(34px, 7vw, 86px); }
+.chapter-arrived .section-kicker > span { animation: chapter-stamp .52s var(--ease-fluid) both; }
+@keyframes chapter-stamp { 0% { transform: rotate(-12deg) scale(.72); } 65% { transform: rotate(4deg) scale(1.08); } 100% { transform: rotate(0) scale(1); } }
+
+.project-card .project-preview { translate: var(--preview-x, 0px) var(--preview-y, 0px); transition: transform .68s var(--ease-fluid), translate .4s var(--ease-fluid); }
+.project-card .stock-chart, .project-card .pixel-canvas, .project-card .mini-board, .project-card .habit-window, .project-card .budget-bars, .project-card .music-profile-card {
+  translate: 0 7px;
+  opacity: .76;
+  transition: translate .62s var(--ease-fluid), opacity .5s ease;
+}
+.project-card.is-visible .stock-chart, .project-card.is-visible .pixel-canvas, .project-card.is-visible .mini-board, .project-card.is-visible .habit-window, .project-card.is-visible .budget-bars, .project-card.is-visible .music-profile-card { translate: 0 0; opacity: 1; }
+.project-card.reveal.is-visible:hover {
+  transform: perspective(1100px) translateY(-5px) rotateX(calc(1deg + var(--pointer-tilt-y, 0deg))) rotateY(calc(-.4deg + var(--pointer-tilt-x, 0deg)));
+}
+@media (prefers-reduced-motion: reduce) {
+  .work-section::before, .about-section::after, .resume-section::before, .contact-section::before,
+  .work-section .section-kicker::after, .about-section .section-kicker::after, .resume-section .section-kicker::after,
+  .project-card .project-preview, .project-card .stock-chart, .project-card .pixel-canvas,
+  .project-card .mini-board, .project-card .habit-window, .project-card .budget-bars, .project-card .music-profile-card { transition: none; }
+}
