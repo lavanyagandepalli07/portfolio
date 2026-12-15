@@ -809,3 +809,51 @@ body::before { background:
   .comic-halftone { opacity: .28; }
   .comic-rays { opacity: .42; }
 }
+
+/* Keep the cover quiet; let each chapter carry its own print texture. */
+.ambient-art { display: none; }
+body::before { background:
+  radial-gradient(ellipse at 78% 8%, rgba(150,91,213,.16), transparent 30rem),
+  radial-gradient(ellipse at 12% 34%, rgba(217,87,112,.08), transparent 26rem),
+  radial-gradient(ellipse at 84% 78%, rgba(120,153,194,.09), transparent 28rem);
+}
+.site-header { border: 1px solid rgba(191,158,211,.38); border-bottom-color: rgba(239,102,128,.42); box-shadow: 0 8px 24px rgba(5,2,9,.22); }
+.scroll-progress { height: 7px; }
+.scroll-progress span { height: 5px; }
+.scroll-progress span::after { top: -5px; width: 15px; height: 15px; }
+.hero { isolation: isolate; }
+.hero::before { position: absolute; z-index: -1; top: 86px; right: -5%; bottom: 4%; left: 33%; border-radius: 48% 52% 55% 45%; background:
+  radial-gradient(circle at 78% 24%, rgba(158,201,221,.7) .9px, transparent 1.7px),
+  repeating-conic-gradient(from 8deg at 68% 46%, rgba(217,87,112,.1) 0deg 1deg, transparent 1deg 15deg),
+  radial-gradient(ellipse at 66% 48%, rgba(150,91,213,.12), transparent 66%);
+  background-size: 10px 10px, auto, auto; opacity: .28; -webkit-mask-image: radial-gradient(ellipse, #000 20%, transparent 72%); mask-image: radial-gradient(ellipse, #000 20%, transparent 72%); content: ''; pointer-events: none;
+}
+.work-section, .about-section, .resume-section, .contact-section { isolation: isolate; }
+.work-section::before { position: absolute; z-index: -1; top: 7%; right: -80px; width: clamp(260px, 32vw, 430px); height: 78%; background:
+  radial-gradient(rgba(158,201,221,.62) 1px, transparent 1.7px),
+  repeating-radial-gradient(circle at 72% 34%, transparent 0 26px, rgba(165,138,200,.2) 27px 28px, transparent 29px 45px);
+  background-size: 9px 9px, auto; opacity: .22; -webkit-mask-image: radial-gradient(ellipse, #000 18%, transparent 75%); mask-image: radial-gradient(ellipse, #000 18%, transparent 75%); content: ''; pointer-events: none;
+}
+.about-section::after { position: absolute; z-index: -1; top: 20%; right: -105px; width: clamp(290px, 37vw, 470px); aspect-ratio: 1; border-radius: 50%; background:
+  repeating-conic-gradient(from 2deg, rgba(217,87,112,.18) 0deg 1deg, transparent 1deg 12deg),
+  repeating-radial-gradient(circle, transparent 0 24px, rgba(158,201,221,.22) 25px 26px, transparent 27px 43px);
+  opacity: .25; -webkit-mask-image: radial-gradient(circle, transparent 0 16%, #000 35% 63%, transparent 79%); mask-image: radial-gradient(circle, transparent 0 16%, #000 35% 63%, transparent 79%); content: ''; pointer-events: none;
+}
+.resume-section { position: relative; }
+.resume-section::before { position: absolute; z-index: -1; top: 9%; left: -7%; width: clamp(240px, 29vw, 360px); height: 85%; background:
+  radial-gradient(rgba(217,126,159,.56) 1px, transparent 1.7px),
+  radial-gradient(ellipse at 55% 50%, rgba(150,91,213,.13), transparent 66%);
+  background-size: 9px 9px, auto; opacity: .2; -webkit-mask-image: radial-gradient(ellipse, #000 8%, transparent 73%); mask-image: radial-gradient(ellipse, #000 8%, transparent 73%); content: ''; pointer-events: none;
+}
+.contact-section::before { position: absolute; z-index: -1; top: 2%; left: -8%; width: clamp(300px, 42vw, 540px); height: 78%; border-radius: 50%; background:
+  repeating-conic-gradient(from 0deg, rgba(158,201,221,.2) 0deg 1deg, transparent 1deg 14deg),
+  radial-gradient(ellipse at center, rgba(217,87,112,.1), transparent 68%);
+  opacity: .22; -webkit-mask-image: radial-gradient(ellipse, #000 18%, transparent 72%); mask-image: radial-gradient(ellipse, #000 18%, transparent 72%); content: ''; pointer-events: none;
+}
+@media (max-width: 640px) {
+  .hero::before { top: 100px; right: -22%; left: 10%; opacity: .2; }
+  .work-section::before { top: 12%; right: -120px; width: 300px; opacity: .16; }
+  .about-section::after { top: 28%; right: -170px; width: 330px; opacity: .17; }
+  .resume-section::before { top: 5%; left: -150px; width: 280px; opacity: .14; }
+  .contact-section::before { top: 3%; left: -180px; width: 350px; opacity: .16; }
+}
