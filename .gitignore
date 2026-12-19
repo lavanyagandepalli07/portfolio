@@ -1,0 +1,3 @@
+# Local rollback backups (not part of the published site)
+*.backup.*
+preview-backups/
